@@ -1,0 +1,65 @@
+05.12.2014		Skrusty
+	Added support for auto reconnecting to asterisk in the event of unexpected disconnection (Socket Exception) or asterisk closing our connection
+	Added event for connection state changed on ARIClient
+
+06.11.2014		Skrusty
+	Added support to codegen for required params
+	Added support for path,query,body,header,form params 
+	Fixed issue reported by Claudiu by fixing the codegen and not the generated classes
+
+25.07.2014		Skrusty
+	Updated	SimpleConf application to tap into new Talker detection in Asterisk 12.4.0
+	Added	Exception throw to WebSocket exception handler
+
+22.07.2014		Skrusty
+	New		Rebuilt class structure from CodeGen with 12.4.0 swagger definitions
+	Added	Support for Talk Detection events in 12.4.0
+
+
+27.05.2014		Skrusty
+	New		Rebuilt class structure from CodeGen with 12.3.0-rc1 swagger definitions
+	Updated	Class layout for ARIClient, ARIClient is now root class for AsterNET.ARI structure
+			and now takes an instance of StasisEndpoint for connection details only
+	Updated	ARIClient now contains properties for each ARI Rest Endpoint (Channels, Bridges etc)
+	Updated	SimpleConf updated for new class layout
+	Updated	SimpleBridge updated for new class layout
+	Updated SimpleConf updated for new class layout
+	Added	Support for 'containers' key/value pairs
+
+
+25.05.2014		Skrusty
+	Updated	Updated ARI for swagger definitions and output for Asterisk 12.3.0-rc1
+			Includes fixes for playback containing target_uri (channel/bridge)
+
+19.02.2014		Skrusty
+	Added	Improved bridge management on SimpleConf
+	Added	WebAPI Rest interface for controlling conferences (Play, Record, MOH Start/Stop, Kick, Add etc)
+	Tidy	Seperated out the code a bit to make it easier to read and more managable
+	Added	Simple Knockout.JS Web Interface (very basic, proof of concept)
+
+15.02.2014		Skrusty
+	Tidy	Cleaned up code, seperated out the main classes into seperate files
+
+04.02.2014		Skrusty
+	Added	Sample-RecordAndPlayback example to demonstrate recoding and playback on ARI
+	Added	Simple caller mute to bridge sample (3 to mute, 4 to unmute all channels)
+	Added	New SimpleConf samples project. This is a rough implementation of a conference system written in AsterNET.ARI. There is currently
+			very little error checking and is only for demonstration and testing purposes. However please feel free to add to it and point out any
+			silly errors or mistakes.
+
+			Currently not all the conference states work, and it's only the most basic functionality currently implemented. However it does what it 
+			should, it lets multple people talk! Gives announcements for on join and leave events, allows callers to mute themselves, and unmute. :)
+
+			Currently known issues: 
+			1. Sometimes on second caller joining, DTMF stops working
+			2. Announcements for Join and Leaver overlap the name of the caller
+			3. Sometimes the recording stops before the caller says anything, might be silence detection being too short
+
+03.02.2014		Skrusty
+	Added	Simple bridge example project
+
+01.02.2014		Skrusty
+	Added	Changelog
+	Added	AsterNET.ARI classlib now contains the output of CodeGen
+	Added	New example to AsterNET.ARI.TestApplication, based on the example for ari-py (https://github.com/asterisk/ari-py/blob/master/examples/example.py)
+	Added	Started samples to show how to use AsterNET.ARI in real-world examples (yet to add anything of interest)

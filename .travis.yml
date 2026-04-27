@@ -1,0 +1,15 @@
+language: csharp
+sudo: required
+dist: trusty
+matrix:
+    include:
+        - dotnet: 1.0.1
+          mono: latest
+          env: DOTNETCORE=1
+          install:
+            - dotnet restore AsterNET.ARI.NetStandard/AsterNET.ARI.NetStandard.csproj
+            - nuget restore AsterNET.ARI.sln
+          script:
+            - dotnet build AsterNET.ARI.NetStandard -c Release
+            - dotnet publish AsterNET.ARI.NetStandard -c Release
+            - xbuild /p:Configuration=Release AsterNET.ARI/AsterNET.ARI.csproj
