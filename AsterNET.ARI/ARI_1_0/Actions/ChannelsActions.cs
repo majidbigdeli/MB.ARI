@@ -55,6 +55,7 @@ namespace AsterNET.ARI.Actions
         /// <param name="otherChannelId">The unique id to assign the second channel when using local channels.</param>
         /// <param name="originator">The unique id of the channel which is originating this one.</param>
         /// <param name="formats">The format name capability list to use if originator is not specified. Ex. "ulaw,slin16".  Format names can be found with "core show codecs".</param>
+
         public Channel Originate(string endpoint, string extension = null, string context = null, long? priority = null, string label = null, string app = null, string appArgs = null, string callerId = null, int? timeout = null, Dictionary<string, string> variables = null, string channelId = null, string otherChannelId = null, string originator = null, string formats = null)
         {
             string path = "channels";
@@ -77,9 +78,10 @@ namespace AsterNET.ARI.Actions
                 request.AddParameter("callerId", callerId, ParameterType.QueryString);
             if (timeout != null)
                 request.AddParameter("timeout", timeout, ParameterType.QueryString);
-            if (variables != null)
+            if (variables != null && variables.Count > 0)
             {
-                request.AddParameter("application/json", new { variables = variables }, ParameterType.RequestBody);
+                string jsonVars = JsonConvert.SerializeObject(variables);
+                request.AddParameter("variables", jsonVars, ParameterType.QueryString);
             }
             if (channelId != null)
                 request.AddParameter("channelId", channelId, ParameterType.QueryString);
@@ -103,6 +105,7 @@ namespace AsterNET.ARI.Actions
                     throw new AriException(string.Format("Unknown response code {0} from ARI.", response.StatusCode), (int)response.StatusCode);
             }
         }
+
         /// <summary>
         /// Create channel.. 
         /// </summary>

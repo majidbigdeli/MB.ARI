@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using RestSharp;
 using Newtonsoft.Json;
 using RestSharp.Portable;
@@ -43,8 +43,14 @@ namespace AsterNET.ARI.Middleware.Default
         {
             if (type == ParameterType.RequestBody)
             {
+                // تنظیم سریالایزر برای کل درخواست
                 Request.Serializer = new RestSharp.Portable.Serializers.JsonSerializer();
-                Request.AddParameter(name, JsonConvert.SerializeObject(value), (RestSharp.Portable.ParameterType)Enum.Parse(typeof(RestSharp.Portable.ParameterType), type.ToString()));
+
+                // در RestSharp.Portable، برای ارسال JSON Body واقعی:
+                // 1. نام پارامتر باید null یا خالی باشد
+                // 2. نوع پارامتر باید RequestBody باشد
+                // 3. مقدار باید خودِ شیء باشد (نه رشته سریالایز شده) چون سریالایزر خودش تبدیلش می‌کند
+                Request.AddParameter(null, value, (RestSharp.Portable.ParameterType)Enum.Parse(typeof(RestSharp.Portable.ParameterType), type.ToString()));
             }
             else
             {
